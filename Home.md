@@ -57,7 +57,6 @@ Here you'll find information about how the Generation III Pokémon games handle 
 ## Questions Needing Resolution
 * How does the structure of a save file differ between Japanese and English games?
 * Does the structure of a save file differ between English and International games?
-* Does the structure of a save file differ between v1.0 and v1.1 (and v1.2) of a game?
 * What flags need to be set for each game to activate Mystery Event/Gift?
 
 ## Important Links
