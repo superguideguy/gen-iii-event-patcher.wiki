@@ -1,0 +1,44 @@
+# G3EP Patch Format
+
+The G3EP file format is the format used for patch files starting with pre-release 0.8.0. The file extension will normally be `.g3ep`, but this is not required.
+
+Each file contains one or more sections. Each section starts with a seven-byte header, followed by a variable-length body. There is no magic number or other file header; the file immediately begins with the header of the first section.
+
+## Section Header
+The first byte of each section is the *opcode*. Each valid opcode corresponds to a section of save data altered by Mystery Event and Mystery Gift. A table of opcodes follows.
+
+| Opcode | Data | Length of Section Body (bytes)|
+| :-: | :-- | --: |
+| 0x00 | Custom Berry (Ruby/Sapphire) | 1328 |
+| 0x01 | Custom Berry (FireRed/LeafGreen/Emerald) | 52 |
+| 0x02 | Custom Trainer | 188 |
+| 0x03 | Wonder News (Japanese) | 228 |
+| 0x04 | Wonder News (International) | 448 |
+| 0x05 | Wonder Card (Japanese) | 165 |
+| 0x06 | Wonder Card (International) | 394 |
+| 0x07 | Custom Event Script | 1004 |
+| 0x08 | Record Mixing Item | 8 |
+
+The remaining six bytes determine what releases are compatible with this section. Across the five GBA titles and six languages, there were 48 releases. The following table relates each release to a bit in the bitfield.
+
+| Language | Version | Revision | Byte* | Bit |
+| :-: | :-: | :-: | :-: | :-: |
+| Japanese | Ruby | v1.0 | 0x01 | Bit 0 (0x01) |
+| Japanese | Ruby | for Pokémon Box | 0x01 | Bit 1 (0x02) |
+| Japanese | Sapphire | v1.0 | 0x01 | Bit 2 (0x04) |
+| Japanese | Sapphire | for Pokémon Box | 0x01 | Bit 3 (0x08) |
+| Japanese | FireRed | v1.0 | 0x01 | Bit 4 (0x10) |
+| Japanese | FireRed | v1.1 | 0x01 | Bit 5 (0x20) |
+| Japanese | LeafGreen | v1.0 | 0x01 | Bit 6 (0x40) |
+| Japanese | LeafGreen | v1.1 | 0x01 | Bit 7 (0x80) |
+
+* Note: Opcode is byte 0x00.
+
+Multiple sections may have the same opcode, so long as they differ by compatibility. If multiple sections share the same opcode and compatibility, the last section in the file takes priority.
+
+## Determining Compatibility
+From the user's side, compatibility is a non-issue; gen-iii-event-patcher will only patch the compatible sections into the save file. However, this is dependent on the bitfield within the section header. Thus, from the developer's point of view, it is important to know what bits to set.
+
+gen-iii-event-patcher attempts to make setting the bitfield as easy as possible. If a particular release does not support a certain feature, the program will not patch the section into the save file, *even if the bit for that release is set*. Thus, for most sections, it is safe to set every bit. However, there may be cases where this is not desired. For example, developers may want to patch different Wonder Cards into a save depending on the language.
+
+There is one instance where it is not only undesirable, but **unsafe** to set every bit in the bitfield. Custom scripts are usually version dependent, and may even be revision dependent depending on the function calls contained within. Therefore, unless specifically designed, a custom script should only have one bit set. See \[\[TODO\]\] for information on how to design scripts that support more than one release.
