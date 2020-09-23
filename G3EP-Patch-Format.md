@@ -39,4 +39,49 @@ From the user's side, compatibility is a non-issue; gen-iii-event-patcher will o
 
 gen-iii-event-patcher attempts to make setting the bitfield as easy as possible. If a particular release does not support a certain feature, the program will not patch the section into the save file, *even if the bit for that release is set*. Thus, for most sections, it is safe to set every bit. However, there may be cases where this is not desired. For example, developers may want to patch different Wonder Cards into a save depending on the language.
 
-There is one instance where it is not only undesirable, but **unsafe** to set every bit in the bitfield. Custom scripts are usually version dependent, and may even be revision dependent depending on the function calls contained within. Therefore, unless specifically designed, a custom script should only have one bit set. See \[\[TODO\]\] for information on how to design scripts that support more than one release.
+There is one instance where it is not only undesirable, but **unsafe** to set every bit in the bitfield. Custom event scripts are usually version dependent, and may even be revision dependent depending on the function calls contained within. Therefore, unless specifically designed, a custom event script section should only have one bit set. See \[\[TODO\]\] for information on how to design scripts that support more than one release.
+
+## Custom Berry (Ruby/Sapphire) Structure
+*Compatible with all languages; Ruby and Sapphire versions; all revisions.*
+
+\[\[TODO\]\]
+
+## Custom Berry (FireRed/LeafGreen/Emerald) Structure
+*Compatible with all languages; FireRed, LeafGreen, and Emerald versions; all revisions.*
+
+\[\[TODO\]\]
+
+## Custom Trainer Structure
+*Compatible with all languages; all versions; all revisions.*
+
+\[\[TODO\]\]
+
+## Wonder News (Japanese) Structure
+*Compatible with Japanese only; FireRed, LeafGreen, and Emerald versions; all revisions.*
+
+\[\[TODO\]\]
+
+## Wonder News (International) Structure
+*Compatible with English, French, Italian, German, and Spanish; FireRed, LeafGreen, and Emerald versions; all revisions.*
+
+\[\[TODO\]\]
+
+## Wonder Card (Japanese) Structure
+*Compatible with Japanese only; FireRed, LeafGreen, and Emerald versions; all revisions.*
+
+\[\[TODO\]\]
+
+## Wonder Card (International) Structure
+*Compatible with English, French, Italian, German, and Spanish; FireRed, LeafGreen, and Emerald versions; all revisions.*
+
+\[\[TODO\]\]
+
+## Custom Event Script Structure
+*Compatible with all languages; all versions; all revisions. However, see \[\[TODO\]\] before designing multi-revision scripts.*
+
+\[\[TODO\]\]
+
+## Record Mixing Item Structure
+*Compatible with all languages; Ruby, Sapphire, and Emerald versions; all revisions.*
+
+\[\[TODO\]\]
