@@ -1,5 +1,3 @@
-# G3EP Patch Format
-
 The G3EP file format is the format used for patch files starting with pre-release 0.8.0. The file extension will normally be `.g3ep`, but this is not required.
 
 Each file contains one or more sections. Each section starts with a seven-byte header, followed by a variable-length body. There is no magic number or other file header; the file immediately begins with the header of the first section.
