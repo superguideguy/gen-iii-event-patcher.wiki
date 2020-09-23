@@ -1,6 +1,9 @@
 The G3EP file format is the format used for patch files starting with pre-release 0.8.0. The file extension will normally be `.g3ep`, but this is not required.
 
-Each file contains one or more sections. Each section starts with a seven-byte header, followed by a variable-length body. There is no magic number or other file header; the file immediately begins with the header of the first section.
+Each file contains one or more sections. Each section starts with a ~~seven-byte~~ eight-byte header, followed by a variable-length body. ~~There is no magic number or other file header; the file immediately begins with the header of the first section.~~ There will be a sixteen-byte file header, including a magic number and a version number.
+
+## File Header
+\[\[TODO\]\]
 
 ## Section Header
 The first byte of each section is the *opcode*. Each valid opcode corresponds to a section of save data altered by Mystery Event and Mystery Gift. A table of opcodes follows.
@@ -17,7 +20,7 @@ The first byte of each section is the *opcode*. Each valid opcode corresponds to
 | 0x07 | Custom Event Script | 1004 |
 | 0x08 | Record Mixing Item | 8 |
 
-The remaining six bytes determine what releases are compatible with this section. Across the five GBA titles and six languages, there were 48 releases. The following table relates each release to a bit in the bitfield.
+The second through seventh bytes determine what releases are compatible with this section. Across the five GBA titles and six languages, there were 48 releases. The following table relates each release to a bit in the bitfield.
 
 | Language | Version | Revision | Byte* | Bit |
 | :-: | :-: | :-: | :-: | :-: |
@@ -30,9 +33,11 @@ The remaining six bytes determine what releases are compatible with this section
 | Japanese | LeafGreen | v1.0 | 0x01 | Bit 6 (0x40) |
 | Japanese | LeafGreen | v1.1 | 0x01 | Bit 7 (0x80) |
 
-* Note: Opcode is byte 0x00.
+* Note: Opcode is byte 0x00. \[\[TODO: Finish table\]\]
 
 Multiple sections may have the same opcode, so long as they differ by compatibility. If multiple sections share the same opcode and compatibility, the last section in the file takes priority.
+
+The eighth byte is reserved for future use.
 
 ## Determining Compatibility
 From the user's side, compatibility is a non-issue; gen-iii-event-patcher will only patch the compatible sections into the save file. However, this is dependent on the bitfield within the section header. Thus, from the developer's point of view, it is important to know what bits to set.
