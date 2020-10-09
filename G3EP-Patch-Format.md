@@ -1,9 +1,9 @@
 The G3EP file format is the format used for patch files starting with pre-release 0.8.0. The file extension will normally be `.g3ep`, but this is not required.
 
-Each file contains one or more sections. Each section starts with a ~~seven-byte~~ eight-byte header, followed by a variable-length body. ~~There is no magic number or other file header; the file immediately begins with the header of the first section.~~ There will be a sixteen-byte file header, including a magic number and a version number.
+Each file contains a file header and one or more sections. Each section starts with a eight-byte section header, followed by a variable-length body. The file header is sixteen bytes long.
 
 ## File Header
-\[\[TODO\]\]
+The file header begins with the magic number 0x67 0x33 0x65 0x70, or 'g3ep' in ASCII. It is followed by a one-byte version number, which is currently 0x01. The next six bytes are the boolean OR function of the six-byte bitfields found in the section headers. The (currently in-development) event creator will fill out this section for you, but if you are creating an event by hand, note that it is safe for these six bytes to be 0xFF. Finally, there is a five-byte reserved section, which is not currently in use.
 
 ## Section Header
 The first byte of each section is the *opcode*. Each valid opcode corresponds to a section of save data altered by Mystery Event and Mystery Gift. A table of opcodes follows.
