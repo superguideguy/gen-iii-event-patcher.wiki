@@ -32,8 +32,48 @@ The second through seventh bytes determine what releases are compatible with thi
 | Japanese | FireRed | v1.1 | 0x01 | Bit 5 (0x20) |
 | Japanese | LeafGreen | v1.0 | 0x01 | Bit 6 (0x40) |
 | Japanese | LeafGreen | v1.1 | 0x01 | Bit 7 (0x80) |
+| Japanese | Emerald | | 0x02 | Bit 0 (0x01) |
+| English | Ruby | v1.0 | 0x02 | Bit 1 (0x02) |
+| English | Ruby | v1.1 | 0x02 | Bit 2 (0x04) |
+| English | Ruby | v1.2 | 0x02 | Bit 3 (0x08) |
+| English | Sapphire | v1.0 | 0x02 | Bit 4 (0x10) |
+| English | Sapphire | v1.1 | 0x02 | Bit 5 (0x20) |
+| English | Sapphire | v1.2 | 0x02 | Bit 6 (0x40) |
+| English | FireRed | v1.0 | 0x02 | Bit 7 (0x80) |
+| English | FireRed | v1.1 | 0x03 | Bit 0 (0x01) |
+| English | LeafGreen | v1.0 | 0x03 | Bit 1 (0x02) |
+| English | LeafGreen | v1.1 | 0x03 | Bit 2 (0x04) |
+| English | Emerald | | 0x03 | Bit 3 (0x08) |
+| French | Ruby | v1.0 | 0x03 | Bit 4 (0x10) |
+| French | Ruby | v1.1 | 0x03 | Bit 5 (0x20) |
+| French | Sapphire | v1.0 | 0x03 | Bit 6 (0x40) |
+| French | Sapphire | v1.1 | 0x03 | Bit 7 (0x80) |
+| French | FireRed | | 0x04 | Bit 0 (0x01) |
+| French | LeafGreen | | 0x04 | Bit 1 (0x02) |
+| French | Emerald | | 0x04 | Bit 2 (0x04) |
+| Italian | Ruby | v1.0 | 0x04 | Bit 3 (0x08) |
+| Italian | Ruby | v1.1 | 0x04 | Bit 4 (0x10) |
+| Italian | Sapphire | v1.0 | 0x04 | Bit 5 (0x20) |
+| Italian | Sapphire | v1.1 | 0x04 | Bit 6 (0x40) |
+| Italian | FireRed | | 0x04 | Bit 7 (0x80) |
+| Italian | LeafGreen | | 0x05 | Bit 0 (0x01) |
+| Italian | Emerald | | 0x05 | Bit 1 (0x02) |
+| German | Ruby | v1.0 | 0x05 | Bit 2 (0x04) |
+| German | Ruby | v1.1 | 0x05 | Bit 3 (0x08) |
+| German | Sapphire | v1.0 | 0x05 | Bit 4 (0x10) |
+| German | Sapphire | v1.1 | 0x05 | Bit 5 (0x20) |
+| German | FireRed | | 0x05 | Bit 6 (0x40) |
+| German | LeafGreen | | 0x05 | Bit 7 (0x80) |
+| German | Emerald | | 0x06 | Bit 0 (0x01) |
+| Spanish | Ruby | v1.0 | 0x06 | Bit 1 (0x02) |
+| Spanish | Ruby | v1.1 | 0x06 | Bit 2 (0x04) |
+| Spanish | Sapphire | v1.0 | 0x06 | Bit 3 (0x08) |
+| Spanish | Sapphire | v1.1 | 0x06 | Bit 4 (0x10) |
+| Spanish | FireRed | | 0x06 | Bit 5 (0x20) |
+| Spanish | LeafGreen | | 0x06 | Bit 6 (0x40) |
+| Spanish | Emerald | | 0x06 | Bit 7 (0x80) |
 
-* Note: Opcode is byte 0x00. \[\[TODO: Finish table\]\]
+* Note: Opcode is byte 0x00.
 
 Multiple sections may have the same opcode, so long as they differ by compatibility. If multiple sections share the same opcode and compatibility, the last section in the file takes priority.
 
