@@ -16,7 +16,7 @@ The first byte of each section is the *opcode*. Each valid opcode corresponds to
 | 0x03 | Wonder News (Japanese) | 228 |
 | 0x04 | Wonder News (International) | 448 |
 | 0x05 | Wonder Card (Japanese) | 165 |
-| 0x06 | Wonder Card (International) | 334 |
+| 0x06 | Wonder Card (International) | 336 |
 | 0x07 | Custom Event Script | 1004 |
 | 0x08 | Record Mixing Item | 8 |
 
