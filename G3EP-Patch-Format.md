@@ -15,10 +15,11 @@ The first byte of each section is the *opcode*. Each valid opcode corresponds to
 | 0x02 | Custom Trainer | 188 |
 | 0x03 | Wonder News (Japanese) | 228 |
 | 0x04 | Wonder News (International) | 448 |
-| 0x05 | Wonder Card (Japanese) | 165 |
+| 0x05 | Wonder Card (Japanese) | * |
 | 0x06 | Wonder Card (International) | 336 |
 | 0x07 | Custom Event Script | 1004 |
 | 0x08 | Record Mixing Item | 8 |
+* Sources differ. Either 164 or 168.
 
 The second through seventh bytes determine what releases are compatible with this section. Across the five GBA titles and six languages, there were 48 releases. The following table relates each release to a bit in the bitfield.
 
